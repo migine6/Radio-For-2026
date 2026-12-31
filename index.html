@@ -986,27 +986,23 @@ result=function(){
    return [Math.round(f(h+1/3)*255),Math.round(f(h)*255),Math.round(f(h-1/3)*255)]}
   var Ldark,Lmid,Llight;
   Lmid=LL; /* 模板灰（背景）= 選的顏色，明度不改 */
-  if(LL<0.5){Ldark=Math.min(0.72,LL+0.28);Llight=Math.min(0.94,LL+0.56)} /* 深色：黑=中色、白=淺色 */
-  else{Ldark=Math.max(0.08,LL-0.40);Llight=Math.min(0.97,LL+0.30)} /* 淺色：黑=深色、白=更淺 */
+  if(LL<0.5){Ldark=Math.min(0.72,LL+0.28);Llight=Math.min(0.94,LL+0.56)} /* 深色：背景=選色、黑=中色、灰=淺色 */
+  else{Ldark=Math.max(0.08,LL-0.42);Lmid=Math.max(0.35,LL-0.30);Llight=Math.max(0.50,LL-0.12)} /* 淺色：背景=選色、黑=深色、灰=中色 */
   if(Lmid<=Ldark)Lmid=Ldark+0.15;if(Llight<=Lmid)Llight=Math.min(0.97,Lmid+0.18);
   var cDark=hsl(H,Sat,Ldark),cMid=hsl(H,Sat,Lmid),cLight=hsl(H,Sat*0.7,Llight);
   var dark=Lmid<0.5;
-  c.fillStyle="rgb("+cLight[0]+","+cLight[1]+","+cLight[2]+")";c.fillRect(0,0,1080,1920);
+  c.fillStyle=col;c.fillRect(0,0,1080,1920); /* 底色直接用選色，模板透明處透出 */
   var off=document.createElement("canvas");off.width=1080;off.height=1920;
   var oc=off.getContext("2d");oc.drawImage(im,0,0,1080,1920);
   var id=oc.getImageData(0,0,1080,1920),d=id.data;
-  /* 找模板背景灰：明度分布平滑後取峰值，排除純白與純黑干擾 */
-  var hist=new Array(64).fill(0);
-  for(var i=0;i<d.length;i+=16){if(d[i+3]>200){var l0=(d[i]*299+d[i+1]*587+d[i+2]*114)/1000/255;
-   if(l0>0.08&&l0<0.92)hist[Math.min(63,Math.floor(l0*64))]++}}
-  var best=32,bv=-1;
-  for(var i=2;i<62;i++){var v=hist[i-2]+hist[i-1]*2+hist[i]*3+hist[i+1]*2+hist[i+2];
-   if(v>bv){bv=v;best=i}}
-  var anchor=(best+0.5)/64;
+  /* 模板背景透明：底色=選色；模板灰（原白色）套淺色、黑套深色/中色 */
+  var anchor=0.5;
   for(var i=0;i<d.length;i+=4){
    var lum=(d[i]*299+d[i+1]*587+d[i+2]*114)/1000/255,a=d[i+3]/255;
    var c1,c2,t;
-   if(lum<anchor){c1=cDark;c2=cMid;t=anchor>0?lum/anchor:1}else{c1=cMid;c2=cLight;t=anchor<1?(lum-anchor)/(1-anchor):1}
+   if(lum>=0.97){c1=cLight;c2=cLight;t=0} /* 模板白 -> 淺色/中色 */
+   else if(lum>=0.82){c1=[R0,G0,B0];c2=[R0,G0,B0];t=0} /* 模板淺灰背景 -> 選色本身 */
+   else if(lum<anchor){c1=cDark;c2=cMid;t=lum/anchor}else{c1=cMid;c2=cLight;t=(lum-anchor)/(1-anchor)}
    d[i]=Math.round(c1[0]+(c2[0]-c1[0])*t);
    d[i+1]=Math.round(c1[1]+(c2[1]-c1[1])*t);
    d[i+2]=Math.round(c1[2]+(c2[2]-c1[2])*t);

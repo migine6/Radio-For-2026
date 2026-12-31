@@ -995,14 +995,14 @@ result=function(){
   var off=document.createElement("canvas");off.width=1080;off.height=1920;
   var oc=off.getContext("2d");oc.drawImage(im,0,0,1080,1920);
   var id=oc.getImageData(0,0,1080,1920),d=id.data;
-  /* 取模板四個角落的明度當背景灰基準（角落一定是背景） */
-  var corners=[];
-  [[20,20],[1020,20],[20,1860],[1020,1860]].forEach(function(pt){
-   for(var yy=0;yy<40;yy+=4)for(var xx=0;xx<40;xx+=4){
-    var idx=((pt[1]+yy)*1080+(pt[0]+xx))*4;
-    if(d[idx+3]>200)corners.push((d[idx]*299+d[idx+1]*587+d[idx+2]*114)/1000/255)}});
-  corners.sort(function(a,b){return a-b});
-  var anchor=corners.length?corners[Math.floor(corners.length/2)]:0.6;
+  /* 找模板背景灰：明度分布平滑後取峰值，排除純白與純黑干擾 */
+  var hist=new Array(64).fill(0);
+  for(var i=0;i<d.length;i+=16){if(d[i+3]>200){var l0=(d[i]*299+d[i+1]*587+d[i+2]*114)/1000/255;
+   if(l0>0.08&&l0<0.92)hist[Math.min(63,Math.floor(l0*64))]++}}
+  var best=32,bv=-1;
+  for(var i=2;i<62;i++){var v=hist[i-2]+hist[i-1]*2+hist[i]*3+hist[i+1]*2+hist[i+2];
+   if(v>bv){bv=v;best=i}}
+  var anchor=(best+0.5)/64;
   for(var i=0;i<d.length;i+=4){
    var lum=(d[i]*299+d[i+1]*587+d[i+2]*114)/1000/255,a=d[i+3]/255;
    var c1,c2,t;

@@ -23,3 +23,11 @@
   var MACHINE_LOOP="assets/machine-loop.mp4";
   第一段播完才會慢慢跳文字，並自動銜接第二段循環。
   建議兩段同尺寸、同背景，第二段第一幀接第一段最後一幀，銜接最順。
+
+分享卡整張模板模式（黑白線稿套色）：
+  準備六張 1080x1920 黑線＋透明底 PNG，檔名：
+  card-best-hits.png（精選）card-unplugged.png（不插電）card-live.png（現場）
+  card-concept.png（概念）card-remix.png（混音）card-soundtrack.png（原聲）
+  放進 assets 後，打開 index.html 搜尋 USE_CARD_TEMPLATE 改成 true。
+  線條會自動套上測驗者第七題選的顏色，名字由程式疊在卡面上，
+  名字位置可在 CARD_NAME_X / CARD_NAME_Y / CARD_NAME_SIZE 調整。

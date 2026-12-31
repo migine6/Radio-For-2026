@@ -721,12 +721,12 @@ boot=function(){
  document.getElementById("go2").onclick=function(){USER_NAME=document.getElementById("nm").value.trim();HIST=[];i=0;show()}};
 var SC_B="#2a57b9",SC_INK="#0b1530",SC_DIM="#5f6d8e",SC_PX='"Press Start 2P",monospace',SC_NM="我";
 const SC_R=[
-{n:"精選卡帶",img:"assets/cassette-best-hits.jpg",en:"BEST HITS TAPE",mat:"霓虹玻璃",line:["收錄的不是全部，是親手挑出來、","想讓大家一起聽的那幾首。"],tags:["只留副歌","喜歡熱鬧","好事要分享"]},
-{n:"不插電卡帶",img:"assets/cassette-unplugged.jpg",en:"UNPLUGGED TAPE",mat:"草圖紙包裝",line:["收錄的，","是你只想留給自己的那幾首。"],tags:["只留原聲","喜歡安靜","感受很細"]},
-{n:"現場卡帶",img:"assets/cassette-live.jpg",en:"LIVE TAPE",mat:"霧面金屬",line:["收錄的，是你今年從頭到尾、","沒有剪掉任何一段的演出。"],tags:["不怕出錯","活在當下","越多人越起勁"]},
-{n:"概念卡帶",img:"assets/cassette-concept.jpg",en:"CONCEPT TAPE",line:["收錄的，是你今年完整的故事，","要從第一軌聽到最後一軌。"],mat:"草圖紙包裝＋底片顆粒",tags:["重視脈絡","想得完整","不喜歡跳軌"]},
-{n:"混音卡帶",img:"assets/cassette-remix.jpg",en:"REMIX TAPE",mat:"霓虹玻璃",line:["收錄的，是你把舊經驗變成新想法、","還想放給大家聽的版本。"],tags:["喜歡改造","腦筋轉得快","不愛照舊"]},
-{n:"原聲卡帶",img:"assets/cassette-soundtrack.jpg",en:"SOUNDTRACK TAPE",mat:"底片顆粒",line:["收錄的，","是你安靜觀察、重新剪過一遍的今年。"],tags:["觀察細節","不搶風頭","記得畫面"]}];
+{n:"精選卡帶",img:"assets/cassette-best-hits.jpg",en:"BEST HITS TAPE",mat:"霓虹玻璃",line:["收錄的不是全部，是親手挑出來、","想讓大家一起聽的那幾首。"],tags:["只留副歌","喜歡熱鬧","好事要分享"],song:"Fujii Kaze〈Tabiji〉",yt:"https://www.youtube.com/watch?v=29p8FvT_puU"},
+{n:"不插電卡帶",img:"assets/cassette-unplugged.jpg",en:"UNPLUGGED TAPE",mat:"草圖紙包裝",line:["收錄的，","是你只想留給自己的那幾首。"],tags:["只留原聲","喜歡安靜","感受很細"],song:"楊世暄〈自種自收〉",yt:"https://www.youtube.com/watch?v=NctvezhRapI&list=RDNctvezhRapI"},
+{n:"現場卡帶",img:"assets/cassette-live.jpg",en:"LIVE TAPE",mat:"霧面金屬",line:["收錄的，是你今年從頭到尾、","沒有剪掉任何一段的演出。"],tags:["不怕出錯","活在當下","越多人越起勁"],song:"靈魂沙發〈沙發上的白日夢〉",yt:"https://www.youtube.com/watch?v=Wt3MQ66vnL4"},
+{n:"概念卡帶",img:"assets/cassette-concept.jpg",en:"CONCEPT TAPE",line:["收錄的，是你今年完整的故事，","要從第一軌聽到最後一軌。"],mat:"草圖紙包裝＋底片顆粒",tags:["重視脈絡","想得完整","不喜歡跳軌"],song:"deca joins〈天堂與泥土〉",yt:"https://www.youtube.com/watch?v=55BWLedWFeo"},
+{n:"混音卡帶",img:"assets/cassette-remix.jpg",en:"REMIX TAPE",mat:"霓虹玻璃",line:["收錄的，是你把舊經驗變成新想法、","還想放給大家聽的版本。"],tags:["喜歡改造","腦筋轉得快","不愛照舊"],song:"陳嫺靜〈Wui229〉",yt:"https://www.youtube.com/watch?v=n8j-KOctKbo"},
+{n:"原聲卡帶",img:"assets/cassette-soundtrack.jpg",en:"SOUNDTRACK TAPE",mat:"底片顆粒",line:["收錄的，","是你安靜觀察、重新剪過一遍的今年。"],tags:["觀察細節","不搶風頭","記得畫面"],song:"FKJ〈Ylang Ylang〉",yt:"https://www.youtube.com/watch?v=EfgAd6iHApE"}];
 let cx2,cseed;
 function crnd(){cseed=(cseed*16807)%2147483647;return cseed/2147483647}
 function crr(a,b,w,h,r){cx2.beginPath();cx2.roundRect(a,b,w,h,r)}
@@ -784,14 +784,17 @@ function ccard(r,i){cbg();
  ctxt("TAPE LABEL",650,1336,20,{f:SC_PX,col:"#2a57b9"});
  r.tags.forEach((t,k)=>{const y=1372+k*92;cx2.font='27px "DotGothic16","Noto Sans TC",sans-serif';const w=cx2.measureText(t).width+72;
   cx2.fillStyle="#2a57b9";crr(650,y,w,56,28);cx2.fill();ctxt(t,650+w/2,y+38,27,{al:"center",col:"#c9d2e0",ls:3})});
- chalftone(130,1710,180,60,16,"rgba(42,87,185,.3)");
+ ctxt("> RECOMMENDED TRACK",130,1708,16,{f:SC_PX,col:"#2a57b9"});
+ ctxt(r.song,130,1752,27,{col:SC_INK,ls:2});
+ cx2.font='27px "DotGothic16","Noto Sans TC",sans-serif';cln(130,1764,130+cx2.measureText(r.song).width+r.song.length*2,1764,3,"#2a57b9");
  ctxt("TUNE IN · 12.31",950,1788,22,{f:SC_PX,al:"right",col:"#2a57b9"});
  cgrain(70,90,940,1740,9000,.10)}
 
 function result(){
  var idx={ho:0,hi:1,co:2,ci:3,ro:4,ri:5}[res],r=SC_R[idx];
  SC_NM=USER_NAME||"我";
- app.innerHTML='<div class="panel"><p class="dim">TRANSMISSION COMPLETE</p><canvas id="sharecv" width="1080" height="1920"></canvas>'+
+ app.innerHTML='<div class="panel"><p class="dim">TRANSMISSION COMPLETE</p><div style="position:relative"><canvas id="sharecv" width="1080" height="1920"></canvas>'+
+ '<a id="songhit" href="'+r.yt+'" target="_blank" rel="noopener" aria-label="在 YouTube 聽推薦歌：'+r.song+'" title="在 YouTube 聽推薦歌" style="position:absolute;left:10%;top:85%;width:60%;height:8%;display:block;z-index:2;cursor:pointer;-webkit-tap-highlight-color:transparent"></a></div>'+
  '<button class="go" id="dl" style="margin-top:16px">下載分享卡 PNG</button>'+
  '<button class="opt" id="tob">想收到一封實體信？填寫 B 面 →</button>'+
  '<div class="navrow dim"><span></span><a id="hm">回首頁 →</a></div></div>';
@@ -963,7 +966,9 @@ var _result3=result;
 result=function(){
  if(!USE_CARD_TEMPLATE){_result3();return}
  var names={ho:"best-hits",hi:"unplugged",co:"live",ci:"concept",ro:"remix",ri:"soundtrack"};
- app.innerHTML='<div class="panel"><p class="dim">TRANSMISSION COMPLETE</p><canvas id="sharecv" width="1080" height="1920"></canvas>'+
+ var song=SC_R[{ho:0,hi:1,co:2,ci:3,ro:4,ri:5}[res]];
+ app.innerHTML='<div class="panel"><p class="dim">TRANSMISSION COMPLETE</p><div style="position:relative"><canvas id="sharecv" width="1080" height="1920"></canvas>'+
+ '<a id="songhit" href="'+song.yt+'" target="_blank" rel="noopener" aria-label="在 YouTube 聽推薦歌：'+song.song+'" title="在 YouTube 聽推薦歌" style="position:absolute;left:10%;top:85%;width:60%;height:8%;display:block;z-index:2;cursor:pointer;-webkit-tap-highlight-color:transparent"></a></div>'+
  '<button class="go" id="dl" style="margin-top:16px">下載分享卡</button>'+
  '<button class="opt center" id="tob">你是否好奇卡帶的B面呢ᐕ)ﾉｼﾞ</button>'+
  '<div class="navrow dim"><span></span><a id="hm">回首頁 →</a></div></div>';
@@ -1016,8 +1021,17 @@ result=function(){
    c.font=size+'px "DotGothic16","Noto Sans TC",sans-serif';
    while(size>16&&c.measureText(txt).width>470){size--;c.font=size+'px "DotGothic16","Noto Sans TC",sans-serif'}
    c.fillText(txt,CARD_NAME_X,CARD_NAME_Y);
+   /* 推薦歌疊字：模板左下 x130、y1660-1760 請留空 */
+   try{c.letterSpacing="0px"}catch(e){}
+   c.font='16px "Press Start 2P",monospace';
+   c.fillText("> RECOMMENDED TRACK",130,1708);
+   var ssize=27;
+   c.font=ssize+'px "DotGothic16","Noto Sans TC",sans-serif';
+   while(ssize>18&&c.measureText(song.song).width>560){ssize--;c.font=ssize+'px "DotGothic16","Noto Sans TC",sans-serif'}
+   c.fillText(song.song,130,1752);
+   c.strokeStyle=c.fillStyle;c.lineWidth=3;c.beginPath();c.moveTo(130,1764);c.lineTo(130+c.measureText(song.song).width,1764);c.stroke();
   };
-  if(document.fonts&&document.fonts.load){document.fonts.load(CARD_NAME_SIZE+'px "DotGothic16"').then(drawName,drawName)}else{drawName()}
+  if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load(CARD_NAME_SIZE+'px "DotGothic16"'),document.fonts.load('16px "Press Start 2P"')]).then(drawName,drawName)}else{drawName()}
  };
  im.src="assets/card-"+names[res]+".png";
  document.getElementById("dl").onclick=function(){

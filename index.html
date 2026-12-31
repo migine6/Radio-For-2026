@@ -973,7 +973,10 @@ result=function(){
  var im=new Image();
  im.onerror=function(){_result3()};
  im.onload=function(){
-  c.fillStyle="#e9edf3";c.fillRect(0,0,1080,1920);
+  var rgb0=col.replace("#","");if(rgb0.length===3)rgb0=rgb0.split("").map(function(ch){return ch+ch}).join("");
+  var R0=parseInt(rgb0.slice(0,2),16),G0=parseInt(rgb0.slice(2,4),16),B0=parseInt(rgb0.slice(4,6),16);
+  var dark=isNaN(R0)?false:((R0*299+G0*587+B0*114)/1000<110); /* 選色明度低於門檻 -> 反轉 */
+  c.fillStyle=dark?col:"#e9edf3";c.fillRect(0,0,1080,1920);
   var off=document.createElement("canvas");off.width=1080;off.height=1920;
   var oc=off.getContext("2d");oc.drawImage(im,0,0,1080,1920);
   /* 依灰階深淺套色：黑=實色、灰=半透明、白/透明=不著色 */
@@ -983,14 +986,14 @@ result=function(){
   var id=oc.getImageData(0,0,1080,1920),d=id.data;
   for(var i=0;i<d.length;i+=4){
    var lum=(d[i]*299+d[i+1]*587+d[i+2]*114)/1000;
-   d[i+3]=Math.round(d[i+3]*(255-lum)/255);
-   d[i]=R;d[i+1]=G;d[i+2]=B;
+   if(dark){d[i+3]=Math.round(d[i+3]*lum/255);d[i]=255;d[i+1]=255;d[i+2]=255}
+   else{d[i+3]=Math.round(d[i+3]*(255-lum)/255);d[i]=R;d[i+1]=G;d[i+2]=B}
   }
   oc.putImageData(id,0,0);
   c.drawImage(off,0,0);
   var drawName=function(){
    var txt=(USER_NAME||"我")+" 的 2026 是",size=CARD_NAME_SIZE;
-   c.fillStyle=col;c.textAlign="left";try{c.letterSpacing="5px"}catch(e){}
+   c.fillStyle=dark?"#ffffff":col;c.textAlign="left";try{c.letterSpacing="5px"}catch(e){}
    c.font=size+'px "DotGothic16","Noto Sans TC",sans-serif';
    while(size>16&&c.measureText(txt).width>470){size--;c.font=size+'px "DotGothic16","Noto Sans TC",sans-serif'}
    c.fillText(txt,CARD_NAME_X,CARD_NAME_Y);

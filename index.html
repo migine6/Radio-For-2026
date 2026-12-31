@@ -1011,7 +1011,7 @@ result=function(){
    else if(lum<anchor){c1=cDark;c2=cMid;t=lum/anchor}else{c1=cMid;c2=cLight;t=(lum-anchor)/(1-anchor)}
    var nr=c1[0]+(c2[0]-c1[0])*t,ng=c1[1]+(c2[1]-c1[1])*t,nb=c1[2]+(c2[2]-c1[2])*t;
    /* 模板藍色 -> 選色的對比色（色相 +180 度），藍色深淺保留明度差 */
-   var blueF=Math.max(0,Math.min(1,(d[i+2]-Math.max(d[i],d[i+1]))/80));
+   var blueF=Math.max(0,Math.min(1,((d[i+2]-Math.max(d[i],d[i+1]))-8)/28)); /* 藍色一律完整套對比色，邊緣抗鋸齒才漸變 */
    if(blueF>0&&a>0){
     var compH=Sat===0?30:H+180;
     var compL=Math.max(0.30,Math.min(0.68,0.22+lum*0.62));

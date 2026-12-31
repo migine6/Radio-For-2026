@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DotGothic16&display=swap"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chiron-hei-hk-webfont@2.6.10/css/vf-italic.css"><meta name="robots" content="noindex"><title>年末電台</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DotGothic16&display=swap"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/chiron-hei-hk/6.0.1/wght-italic.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chiron-hei-hk-webfont@2.6.10/css/vf-italic.css"><meta name="robots" content="noindex"><title>年末電台</title>
 <style>
 :root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#14161b;--m1:#2a2e36;--m2:#1c1f25;--tx:#c9ced6;--dim:#7d8592;--n1:#2a57b9;--n2:#a06bff}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -731,7 +731,7 @@ let cx2,cseed;
 function crnd(){cseed=(cseed*16807)%2147483647;return cseed/2147483647}
 function crr(a,b,w,h,r){cx2.beginPath();cx2.roundRect(a,b,w,h,r)}
 function cln(a,b,c,d,w,col){cx2.strokeStyle=col||"#2a57b9";cx2.lineWidth=w||3;cx2.beginPath();cx2.moveTo(a,b);cx2.lineTo(c,d);cx2.stroke()}
-function ctxt(s,a,b,size,o){o=o||{};cx2.fillStyle=o.col||SC_INK;cx2.font=(o.it?"italic ":"")+size+"px "+(o.f||'"DotGothic16","Noto Sans TC",sans-serif');cx2.textAlign=o.al||"left";try{cx2.letterSpacing=(o.ls||0)+"px"}catch(e){}cx2.fillText(s,a,b);try{cx2.letterSpacing="0px"}catch(e){}}
+function ctxt(s,a,b,size,o){o=o||{};cx2.fillStyle=o.col||SC_INK;cx2.font=(o.it?"italic 500 ":"")+size+"px "+(o.f||'"DotGothic16","Noto Sans TC",sans-serif');cx2.textAlign=o.al||"left";try{cx2.letterSpacing=(o.ls||0)+"px"}catch(e){}cx2.fillText(s,a,b);try{cx2.letterSpacing="0px"}catch(e){}}
 function cgrain(a,b,w,h,n,alpha){for(let i=0;i<n;i++){cx2.fillStyle=i%3?`rgba(11,21,48,${alpha})`:`rgba(255,255,255,${alpha+.25})`;cx2.fillRect(a+crnd()*w,b+crnd()*h,2,2)}}
 function cbg(){cseed=11;const g=cx2.createLinearGradient(0,0,1080,1920);g.addColorStop(0,"#eef1f6");g.addColorStop(.5,"#c7cfdc");g.addColorStop(1,"#e6eaf1");cx2.fillStyle=g;cx2.fillRect(0,0,1080,1920);
 [[120,180,620,"#0241ad",.45],[980,1620,640,"#4f7cf0",.4],[560,880,560,"#ffffff",.75]].forEach(b=>{const rg=cx2.createRadialGradient(b[0],b[1],0,b[0],b[1],b[2]);rg.addColorStop(0,b[3]);rg.addColorStop(1,"rgba(255,255,255,0)");cx2.save();cx2.globalAlpha=b[4];cx2.fillStyle=rg;cx2.fillRect(b[0]-b[2],b[1]-b[2],b[2]*2,b[2]*2);cx2.restore()});
@@ -777,16 +777,16 @@ function ccard(r,i){cbg();
  let bx=130;cseed=7;while(bx<470){const w=[3,7,2,10,4][Math.floor(crnd()*5)];cx2.fillStyle="#2a57b9";cx2.fillRect(bx,244,w,26);bx+=w+6}
  cmachine(r,i);
  // below: left summary block, right tags block
- var _nm=SC_NM+" 的 2026 是";ctxt(_nm,130,1336,Math.min(29,Math.floor(470/(_nm.length*1.08))),{col:SC_DIM,ls:5,it:1,f:'"Chiron Hei HK WS","Noto Sans TC",sans-serif'});
+ var _nm=SC_NM+" 的 2026 是";ctxt(_nm,130,1336,Math.min(29,Math.floor(470/(_nm.length*1.08))),{col:SC_DIM,ls:5,it:1,f:'"Chiron Hei HK Variable","Chiron Hei HK WS","Noto Sans TC",sans-serif'});
  ctxt(r.n,130,1412,54,{ls:4});ctxt(r.en,132,1458,18,{f:SC_PX,col:"#2a57b9"});
  cln(130,1490,560,1490,5);
  cwrap(r.line.join(""),130,1552,430,30,48);
  ctxt("TAPE LABEL",650,1336,20,{f:SC_PX,col:"#2a57b9"});
  r.tags.forEach((t,k)=>{const y=1372+k*92;cx2.font='27px "DotGothic16","Noto Sans TC",sans-serif';const w=cx2.measureText(t).width+72;
   cx2.fillStyle="#2a57b9";crr(650,y,w,56,28);cx2.fill();ctxt(t,650+w/2,y+38,27,{al:"center",col:"#c9d2e0",ls:3})});
- ctxt("> RECOMMENDED TRACK",130,1708,16,{col:"#2a57b9",it:1,f:'"Chiron Hei HK WS","Noto Sans TC",sans-serif'});
- ctxt(r.song,130,1752,27,{col:SC_INK,ls:2,it:1,f:'"Chiron Hei HK WS","Noto Sans TC",sans-serif'});
- cx2.font='italic 27px "Chiron Hei HK WS","Noto Sans TC",sans-serif';cln(130,1764,130+cx2.measureText(r.song).width+r.song.length*2,1764,3,"#2a57b9");
+ ctxt("> RECOMMENDED TRACK",130,1708,16,{col:"#2a57b9",it:1,f:'"Chiron Hei HK Variable","Chiron Hei HK WS","Noto Sans TC",sans-serif'});
+ ctxt(r.song,130,1752,27,{col:SC_INK,ls:2,it:1,f:'"Chiron Hei HK Variable","Chiron Hei HK WS","Noto Sans TC",sans-serif'});
+ cx2.font='italic 500 27px "Chiron Hei HK Variable","Chiron Hei HK WS","Noto Sans TC",sans-serif';cln(130,1764,130+cx2.measureText(r.song).width+r.song.length*2,1764,3,"#2a57b9");
  ctxt("TUNE IN · 12.31",950,1788,22,{f:SC_PX,al:"right",col:"#2a57b9"});
  cgrain(70,90,940,1740,9000,.10)}
 
@@ -1027,20 +1027,20 @@ result=function(){
   var drawName=function(){
    var txt=(USER_NAME||"我")+" 的 2026 是",size=CARD_NAME_SIZE;
    c.fillStyle=dark?"#ffffff":("rgb("+cDark[0]+","+cDark[1]+","+cDark[2]+")");c.textAlign="left";try{c.letterSpacing="5px"}catch(e){}
-   c.font='italic '+size+'px "Chiron Hei HK WS","Noto Sans TC",sans-serif';
-   while(size>16&&c.measureText(txt).width>560-(cardLeft-130)){size--;c.font='italic '+size+'px "Chiron Hei HK WS","Noto Sans TC",sans-serif'}
+   c.font='italic 500 '+size+'px "Chiron Hei HK Variable","Chiron Hei HK WS","Noto Sans TC",sans-serif';
+   while(size>16&&c.measureText(txt).width>560-(cardLeft-130)){size--;c.font='italic 500 '+size+'px "Chiron Hei HK Variable","Chiron Hei HK WS","Noto Sans TC",sans-serif'}
    c.fillText(txt,cardLeft,CARD_NAME_Y);
    /* 推薦歌疊字：對齊模板色塊左緣，位置下移、字體縮小 */
    try{c.letterSpacing="0px"}catch(e){}
-   c.font='italic 14px "Chiron Hei HK WS","Noto Sans TC",sans-serif';
+   c.font='italic 500 14px "Chiron Hei HK Variable","Chiron Hei HK WS","Noto Sans TC",sans-serif';
    c.fillText("> RECOMMENDED TRACK",cardLeft,1738);
    var ssize=23;
-   c.font='italic '+ssize+'px "Chiron Hei HK WS","Noto Sans TC",sans-serif';
-   while(ssize>16&&c.measureText(song.song).width>600){ssize--;c.font='italic '+ssize+'px "Chiron Hei HK WS","Noto Sans TC",sans-serif'}
+   c.font='italic 500 '+ssize+'px "Chiron Hei HK Variable","Chiron Hei HK WS","Noto Sans TC",sans-serif';
+   while(ssize>16&&c.measureText(song.song).width>600){ssize--;c.font='italic 500 '+ssize+'px "Chiron Hei HK Variable","Chiron Hei HK WS","Noto Sans TC",sans-serif'}
    c.fillText(song.song,cardLeft,1778);
    c.strokeStyle=c.fillStyle;c.lineWidth=3;c.beginPath();c.moveTo(cardLeft,1788);c.lineTo(cardLeft+c.measureText(song.song).width,1788);c.stroke();
   };
-  if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('italic '+CARD_NAME_SIZE+'px "Chiron Hei HK WS"',(USER_NAME||'我')+' 的 2026 是'),document.fonts.load('italic 23px "Chiron Hei HK WS"',song.song+'> RECOMMENDED TRACK')]).then(drawName,drawName)}else{drawName()}
+  if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('italic 500 '+CARD_NAME_SIZE+'px "Chiron Hei HK Variable"',(USER_NAME||'我')+' 的 2026 是'),document.fonts.load('italic 500 23px "Chiron Hei HK Variable"',song.song+'> RECOMMENDED TRACK')]).then(drawName,drawName)}else{drawName()}
  };
  im.src="assets/card-"+names[res]+".png";
  document.getElementById("dl").onclick=function(){

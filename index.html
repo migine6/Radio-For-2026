@@ -794,7 +794,7 @@ function result(){
  var idx={ho:0,hi:1,co:2,ci:3,ro:4,ri:5}[res],r=SC_R[idx];
  SC_NM=USER_NAME||"我";
  app.innerHTML='<div class="panel"><p class="dim">TRANSMISSION COMPLETE</p><div style="position:relative"><canvas id="sharecv" width="1080" height="1920"></canvas>'+
- '<a id="songhit" href="'+r.yt+'" target="_blank" rel="noopener" aria-label="在 YouTube 聽推薦歌：'+r.song+'" title="在 YouTube 聽推薦歌" style="position:absolute;left:10%;top:85%;width:60%;height:8%;display:block;z-index:2;cursor:pointer;-webkit-tap-highlight-color:transparent"></a></div>'+
+ '<a id="songhit" href="'+r.yt+'" target="_blank" rel="noopener" aria-label="在 YouTube 聽推薦歌：'+r.song+'" title="在 YouTube 聽推薦歌" style="position:absolute;left:8%;top:87%;width:62%;height:7%;display:block;z-index:2;cursor:pointer;-webkit-tap-highlight-color:transparent"></a></div>'+
  '<button class="go" id="dl" style="margin-top:16px">下載分享卡 PNG</button>'+
  '<button class="opt" id="tob">想收到一封實體信？填寫 B 面 →</button>'+
  '<div class="navrow dim"><span></span><a id="hm">回首頁 →</a></div></div>';
@@ -961,14 +961,14 @@ intro=function(){
    模板規格：1080x1920，黑線 + 透明底（PNG）；線條會被套上測驗者選的顏色。
    名字位置可調下面三個數字（座標以 1080x1920 為準）。 */
 var USE_CARD_TEMPLATE=true;
-var CARD_NAME_X=130,CARD_NAME_Y=1336,CARD_NAME_SIZE=29;
+var CARD_NAME_X=130,CARD_NAME_Y=1364,CARD_NAME_SIZE=36; /* X 會自動對齊模板下方色塊左緣 */
 var _result3=result;
 result=function(){
  if(!USE_CARD_TEMPLATE){_result3();return}
  var names={ho:"best-hits",hi:"unplugged",co:"live",ci:"concept",ro:"remix",ri:"soundtrack"};
  var song=SC_R[{ho:0,hi:1,co:2,ci:3,ro:4,ri:5}[res]];
  app.innerHTML='<div class="panel"><p class="dim">TRANSMISSION COMPLETE</p><div style="position:relative"><canvas id="sharecv" width="1080" height="1920"></canvas>'+
- '<a id="songhit" href="'+song.yt+'" target="_blank" rel="noopener" aria-label="在 YouTube 聽推薦歌：'+song.song+'" title="在 YouTube 聽推薦歌" style="position:absolute;left:10%;top:85%;width:60%;height:8%;display:block;z-index:2;cursor:pointer;-webkit-tap-highlight-color:transparent"></a></div>'+
+ '<a id="songhit" href="'+song.yt+'" target="_blank" rel="noopener" aria-label="在 YouTube 聽推薦歌：'+song.song+'" title="在 YouTube 聽推薦歌" style="position:absolute;left:8%;top:87%;width:62%;height:7%;display:block;z-index:2;cursor:pointer;-webkit-tap-highlight-color:transparent"></a></div>'+
  '<button class="go" id="dl" style="margin-top:16px">下載分享卡</button>'+
  '<button class="opt center" id="tob">你是否好奇卡帶的B面呢ᐕ)ﾉｼﾞ</button>'+
  '<div class="navrow dim"><span></span><a id="hm">回首頁 →</a></div></div>';
@@ -1000,17 +1000,25 @@ result=function(){
   var off=document.createElement("canvas");off.width=1080;off.height=1920;
   var oc=off.getContext("2d");oc.drawImage(im,0,0,1080,1920);
   var id=oc.getImageData(0,0,1080,1920),d=id.data;
+  var cardLeft=CARD_NAME_X;
+  for(var lx=40;lx<320;lx++){var cnt=0;for(var ly=1280;ly<1690;ly+=4){if(d[(ly*1080+lx)*4+3]>200)cnt++}if(cnt>18){cardLeft=lx;break}}
   /* 模板背景透明：底色=選色；模板灰（原白色）套淺色、黑套深色/中色 */
   var anchor=0.5;
   for(var i=0;i<d.length;i+=4){
    var lum=(d[i]*299+d[i+1]*587+d[i+2]*114)/1000/255,a=d[i+3]/255;
    var c1,c2,t;
    if(lum>=0.97){c1=cLight;c2=cLight;t=0} /* 模板白 -> 淺色/中色 */
-   else if(lum>=0.82){c1=[R0,G0,B0];c2=[R0,G0,B0];t=0} /* 模板淺灰背景 -> 選色本身 */
    else if(lum<anchor){c1=cDark;c2=cMid;t=lum/anchor}else{c1=cMid;c2=cLight;t=(lum-anchor)/(1-anchor)}
-   d[i]=Math.round(c1[0]+(c2[0]-c1[0])*t);
-   d[i+1]=Math.round(c1[1]+(c2[1]-c1[1])*t);
-   d[i+2]=Math.round(c1[2]+(c2[2]-c1[2])*t);
+   var nr=c1[0]+(c2[0]-c1[0])*t,ng=c1[1]+(c2[1]-c1[1])*t,nb=c1[2]+(c2[2]-c1[2])*t;
+   /* 模板藍色 -> 選色的對比色（色相 +180 度），藍色深淺保留明度差 */
+   var blueF=Math.max(0,Math.min(1,(d[i+2]-Math.max(d[i],d[i+1]))/80));
+   if(blueF>0&&a>0){
+    var compH=Sat===0?30:H+180;
+    var compL=Math.max(0.30,Math.min(0.68,0.22+lum*0.62));
+    var comp=hsl(compH,Math.max(Sat,0.55),compL);
+    nr=nr+(comp[0]-nr)*blueF;ng=ng+(comp[1]-ng)*blueF;nb=nb+(comp[2]-nb)*blueF;
+   }
+   d[i]=Math.round(nr);d[i+1]=Math.round(ng);d[i+2]=Math.round(nb);
    d[i+3]=Math.round(255*a);
   }
   oc.putImageData(id,0,0);
@@ -1019,17 +1027,17 @@ result=function(){
    var txt=(USER_NAME||"我")+" 的 2026 是",size=CARD_NAME_SIZE;
    c.fillStyle=dark?"#ffffff":("rgb("+cDark[0]+","+cDark[1]+","+cDark[2]+")");c.textAlign="left";try{c.letterSpacing="5px"}catch(e){}
    c.font=size+'px "DotGothic16","Noto Sans TC",sans-serif';
-   while(size>16&&c.measureText(txt).width>470){size--;c.font=size+'px "DotGothic16","Noto Sans TC",sans-serif'}
-   c.fillText(txt,CARD_NAME_X,CARD_NAME_Y);
-   /* 推薦歌疊字：模板左下 x130、y1660-1760 請留空 */
+   while(size>16&&c.measureText(txt).width>560-(cardLeft-130)){size--;c.font=size+'px "DotGothic16","Noto Sans TC",sans-serif'}
+   c.fillText(txt,cardLeft,CARD_NAME_Y);
+   /* 推薦歌疊字：對齊模板色塊左緣，位置下移、字體縮小 */
    try{c.letterSpacing="0px"}catch(e){}
-   c.font='16px "Press Start 2P",monospace';
-   c.fillText("> RECOMMENDED TRACK",130,1708);
-   var ssize=27;
+   c.font='14px "Press Start 2P",monospace';
+   c.fillText("> RECOMMENDED TRACK",cardLeft,1738);
+   var ssize=23;
    c.font=ssize+'px "DotGothic16","Noto Sans TC",sans-serif';
-   while(ssize>18&&c.measureText(song.song).width>560){ssize--;c.font=ssize+'px "DotGothic16","Noto Sans TC",sans-serif'}
-   c.fillText(song.song,130,1752);
-   c.strokeStyle=c.fillStyle;c.lineWidth=3;c.beginPath();c.moveTo(130,1764);c.lineTo(130+c.measureText(song.song).width,1764);c.stroke();
+   while(ssize>16&&c.measureText(song.song).width>600){ssize--;c.font=ssize+'px "DotGothic16","Noto Sans TC",sans-serif'}
+   c.fillText(song.song,cardLeft,1778);
+   c.strokeStyle=c.fillStyle;c.lineWidth=3;c.beginPath();c.moveTo(cardLeft,1788);c.lineTo(cardLeft+c.measureText(song.song).width,1788);c.stroke();
   };
   if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load(CARD_NAME_SIZE+'px "DotGothic16"'),document.fonts.load('16px "Press Start 2P"')]).then(drawName,drawName)}else{drawName()}
  };

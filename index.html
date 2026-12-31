@@ -950,4 +950,58 @@ intro=function(){
  st.onclick=function(){boot()};
 };
 </script>
+<script>
+/* ===== 分享卡整張模板模式（黑白線稿 + 選色套色 + 名字疊字）=====
+   啟用方式：把 USE_CARD_TEMPLATE 改成 true，
+   六張模板放進 assets，檔名 card-best-hits.png / card-unplugged.png / card-live.png /
+   card-concept.png / card-remix.png / card-soundtrack.png
+   模板規格：1080x1920，黑線 + 透明底（PNG）；線條會被套上測驗者選的顏色。
+   名字位置可調下面三個數字（座標以 1080x1920 為準）。 */
+var USE_CARD_TEMPLATE=true;
+var CARD_NAME_X=130,CARD_NAME_Y=1336,CARD_NAME_SIZE=29;
+var _result3=result;
+result=function(){
+ if(!USE_CARD_TEMPLATE){_result3();return}
+ var names={ho:"best-hits",hi:"unplugged",co:"live",ci:"concept",ro:"remix",ri:"soundtrack"};
+ app.innerHTML='<div class="panel"><p class="dim">TRANSMISSION COMPLETE</p><canvas id="sharecv" width="1080" height="1920"></canvas>'+
+ '<button class="go" id="dl" style="margin-top:16px">下載分享卡</button>'+
+ '<button class="opt center" id="tob">你是否好奇卡帶的B面呢ᐕ)ﾉｼﾞ</button>'+
+ '<div class="navrow dim"><span></span><a id="hm">回首頁 →</a></div></div>';
+ bindNav();
+ var cv=document.getElementById("sharecv"),c=cv.getContext("2d");
+ var col=(S.colors&&S.colors[0])||"#2a57b9";
+ var im=new Image();
+ im.onerror=function(){_result3()};
+ im.onload=function(){
+  c.fillStyle="#e9edf3";c.fillRect(0,0,1080,1920);
+  var off=document.createElement("canvas");off.width=1080;off.height=1920;
+  var oc=off.getContext("2d");oc.drawImage(im,0,0,1080,1920);
+  /* 依灰階深淺套色：黑=實色、灰=半透明、白/透明=不著色 */
+  var rgb=col.replace("#","");if(rgb.length===3)rgb=rgb.split("").map(function(ch){return ch+ch}).join("");
+  var R=parseInt(rgb.slice(0,2),16),G=parseInt(rgb.slice(2,4),16),B=parseInt(rgb.slice(4,6),16);
+  if(isNaN(R)||isNaN(G)||isNaN(B)){R=42;G=87;B=185}
+  var id=oc.getImageData(0,0,1080,1920),d=id.data;
+  for(var i=0;i<d.length;i+=4){
+   var lum=(d[i]*299+d[i+1]*587+d[i+2]*114)/1000;
+   d[i+3]=Math.round(d[i+3]*(255-lum)/255);
+   d[i]=R;d[i+1]=G;d[i+2]=B;
+  }
+  oc.putImageData(id,0,0);
+  c.drawImage(off,0,0);
+  var drawName=function(){
+   var txt=(USER_NAME||"我")+" 的 2026 是",size=CARD_NAME_SIZE;
+   c.fillStyle=col;c.textAlign="left";try{c.letterSpacing="5px"}catch(e){}
+   c.font=size+'px "DotGothic16","Noto Sans TC",sans-serif';
+   while(size>16&&c.measureText(txt).width>470){size--;c.font=size+'px "DotGothic16","Noto Sans TC",sans-serif'}
+   c.fillText(txt,CARD_NAME_X,CARD_NAME_Y);
+  };
+  if(document.fonts&&document.fonts.load){document.fonts.load(CARD_NAME_SIZE+'px "DotGothic16"').then(drawName,drawName)}else{drawName()}
+ };
+ im.src="assets/card-"+names[res]+".png";
+ document.getElementById("dl").onclick=function(){
+  if(cv.toBlob){cv.toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);
+   a.download="year-end-radio.png";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)},"image/png")}};
+ document.getElementById("tob").onclick=bside;
+};
+</script>
 </body></html>

@@ -983,6 +983,9 @@ result=function(){
   var rgb=col.replace("#","");if(rgb.length===3)rgb=rgb.split("").map(function(ch){return ch+ch}).join("");
   var R=parseInt(rgb.slice(0,2),16),G=parseInt(rgb.slice(2,4),16),B=parseInt(rgb.slice(4,6),16);
   if(isNaN(R)||isNaN(G)||isNaN(B)){R=42;G=87;B=185}
+  /* 選色太淺時把線條色壓暗，避免淺底看不清楚 */
+  if(!dark){var cl=(R*299+G*587+B*114)/1000;
+   if(cl>150){var k=150/cl;R=Math.round(R*k);G=Math.round(G*k);B=Math.round(B*k)}}
   var id=oc.getImageData(0,0,1080,1920),d=id.data;
   for(var i=0;i<d.length;i+=4){
    var lum=(d[i]*299+d[i+1]*587+d[i+2]*114)/1000;
@@ -993,7 +996,7 @@ result=function(){
   c.drawImage(off,0,0);
   var drawName=function(){
    var txt=(USER_NAME||"我")+" 的 2026 是",size=CARD_NAME_SIZE;
-   c.fillStyle=dark?"#ffffff":col;c.textAlign="left";try{c.letterSpacing="5px"}catch(e){}
+   c.fillStyle=dark?"#ffffff":("rgb("+R+","+G+","+B+")");c.textAlign="left";try{c.letterSpacing="5px"}catch(e){}
    c.font=size+'px "DotGothic16","Noto Sans TC",sans-serif';
    while(size>16&&c.measureText(txt).width>470){size--;c.font=size+'px "DotGothic16","Noto Sans TC",sans-serif'}
    c.fillText(txt,CARD_NAME_X,CARD_NAME_Y);

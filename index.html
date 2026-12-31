@@ -991,7 +991,7 @@ result=function(){
    return [Math.round(f(h+1/3)*255),Math.round(f(h)*255),Math.round(f(h-1/3)*255)]}
   var Ldark,Lmid,Llight;
   Lmid=LL; /* 模板灰（背景）= 選的顏色，明度不改 */
-  if(LL<0.5){Ldark=Math.min(0.78,LL+0.40);Lmid=Math.min(0.68,LL+0.18);Llight=Math.min(0.95,LL+0.66)} /* 深色：背景=選色、黑=淺色、灰=中色、白=更淺 */
+  if(LL<0.5){Ldark=Math.min(0.86,LL+0.48);Lmid=Math.min(0.62,LL+0.12);Llight=Math.min(0.95,LL+0.66)} /* 深色：背景=選色、黑=淺色、灰=中色、白=更淺 */
   else{Ldark=Math.max(0.06,LL-0.58);Lmid=Math.max(0.34,LL-0.34);Llight=Math.max(0.52,LL-0.10)} /* 淺色：背景=選色、黑=深色、灰=中色 */
   if(Lmid<=Ldark)Lmid=Ldark+0.15;if(Llight<=Lmid)Llight=Math.min(0.97,Lmid+0.18);
   var cDark=hsl(H,Sat,Ldark),cMid=hsl(H,Sat,Lmid),cLight=hsl(H,Sat*0.7,Llight);
@@ -1010,7 +1010,7 @@ result=function(){
    if(lum>=0.97){c1=cLight;c2=cLight;t=0} /* 模板白 -> 淺色 */
    else if(lum>=0.93){c1=cMid;c2=cLight;t=(lum-0.93)/0.04} /* 灰白邊緣抗鋸齒 */
    else if(lum>=0.30){c1=cMid;c2=cMid;t=0} /* 模板灰 -> 中色（淺粉時=中粉、深藍時=淺藍） */
-   else if(lum>=0.18){c1=cDark;c2=cMid;t=(lum-0.18)/0.12} /* 黑灰邊緣抗鋸齒 */
+   else if(lum>=0.24){c1=cDark;c2=cMid;t=(lum-0.24)/0.06} /* 黑灰邊緣抗鋸齒 */
    else{c1=cDark;c2=cDark;t=0} /* 模板黑 -> 深色/中色，完整套用不漸變 */
    var nr=c1[0]+(c2[0]-c1[0])*t,ng=c1[1]+(c2[1]-c1[1])*t,nb=c1[2]+(c2[2]-c1[2])*t;
    /* 模板藍色 -> 選色的對比色（色相 +180 度），藍色深淺保留明度差 */

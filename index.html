@@ -975,9 +975,12 @@ result=function(){
  bindNav();
  var cv=document.getElementById("sharecv"),c=cv.getContext("2d");
  var col=(S.colors&&S.colors[0])||"#2a57b9";
- var im=new Image();
- im.onerror=function(){_result3()};
- im.onload=function(){
+ var im=new Image(),cardDone=false;
+ c.fillStyle=(S.colors&&S.colors[0])||"#2a57b9";c.fillRect(0,0,1080,1920);
+ c.fillStyle="#ffffff";c.font='28px "DotGothic16",sans-serif';c.textAlign="center";c.fillText("卡帶製作中…",540,960);
+ setTimeout(function(){if(!cardDone)_result3()},10000); /* 模板載入太久就退回 v6.1，不卡住 */
+ im.onerror=function(){if(!cardDone){cardDone=true;_result3()}};
+ im.onload=function(){cardDone=true;try{
   /* 依選色建立深淺階：模板黑=最深、灰=中間、白=最淺，選色落在對應位置 */
   var rgb0=col.replace("#","");if(rgb0.length===3)rgb0=rgb0.split("").map(function(ch){return ch+ch}).join("");
   var R0=parseInt(rgb0.slice(0,2),16),G0=parseInt(rgb0.slice(2,4),16),B0=parseInt(rgb0.slice(4,6),16);
@@ -1039,12 +1042,13 @@ result=function(){
    c.fillText(song.song,cardLeft,1778);
    c.strokeStyle=c.fillStyle;c.lineWidth=3;c.beginPath();c.moveTo(cardLeft,1788);c.lineTo(cardLeft+c.measureText(song.song).width,1788);c.stroke();
    /* 噪點：整張卡白點噪點層，1px 細顆粒 */
-   var nc=document.createElement("canvas");nc.width=1080;nc.height=1920;
+   var nc=off;nc.width=1080;nc.height=1920; /* 重用 off 畫布，減少 iPhone 記憶體負擔 */
    var nx=nc.getContext("2d"),nd=nx.createImageData(1080,1920);
    for(var gi=0;gi<nd.data.length;gi+=4){nd.data[gi]=nd.data[gi+1]=nd.data[gi+2]=255;nd.data[gi+3]=Math.random()<0.88?0:150+Math.random()*105}
    nx.putImageData(nd,0,0);c.save();c.globalAlpha=1;c.imageSmoothingEnabled=false;c.drawImage(nc,0,0,1080,1920);c.restore();
   };
   if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('italic 700 '+CARD_NAME_SIZE+'px "Chiron Hei HK Variable"',(USER_NAME||'我')+' 的 2026 是'),document.fonts.load('italic 500 23px "Chiron Hei HK Variable"',song.song+'> RECOMMENDED TRACK')]).then(drawName,drawName)}else{drawName()}
+  }catch(e){_result3()}
  };
  im.src="assets/card-"+names[res]+".png";
  document.getElementById("dl").onclick=function(){

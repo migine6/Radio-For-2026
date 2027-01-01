@@ -954,6 +954,7 @@ intro=function(){
  document.getElementById("sk").onclick=function(){next();fin()};
  st.onclick=function(){boot()};
 };
+intro(); /* 重新呼叫，套用兩段式開頭（原本在 override 前就先跑了舊版） */
 </script>
 <script>
 /* ===== 分享卡整張模板模式（黑白線稿 + 選色套色 + 名字疊字）=====

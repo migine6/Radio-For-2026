@@ -961,6 +961,8 @@ intro=function(){
    模板規格：1080x1920，黑線 + 透明底（PNG）；線條會被套上測驗者選的顏色。
    名字位置可調下面三個數字（座標以 1080x1920 為準）。 */
 var USE_CARD_TEMPLATE=true;
+/* 預先載入六張模板：測驗進行時背景下載，結果頁不用等 */
+setTimeout(function(){["best-hits","unplugged","live","concept","remix","soundtrack"].forEach(function(n){var pi=new Image();pi.src="assets/card-"+n+".png"})},2500);
 var CARD_NAME_X=130,CARD_NAME_Y=1364,CARD_NAME_SIZE=44; /* X 會自動對齊模板下方色塊左緣 */
 var _result3=result;
 result=function(){

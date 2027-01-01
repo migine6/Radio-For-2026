@@ -933,8 +933,10 @@ var MACHINE_LOOP="";
 var _intro2=intro;
 intro=function(){
  if(!MACHINE_INTRO){_intro2();return}
+ var _isImg=/\.(png|apng|webp|gif)(\?|$)/i.test(MACHINE_INTRO);
  app.innerHTML='<div class="panel pop2"><h1>年末電台</h1><div class="mach" data-img="1">'+
-  '<video id="mint" src="'+MACHINE_INTRO+'" autoplay muted playsinline style="width:100%;max-width:260px;display:block;margin:0 auto"></video></div>'+
+  (_isImg?'<img id="mint" src="'+MACHINE_INTRO+'" alt="" style="width:100%;max-width:260px;display:block;margin:0 auto">'
+         :'<video id="mint" src="'+MACHINE_INTRO+'" autoplay muted playsinline style="width:100%;max-width:260px;display:block;margin:0 auto"></video>')+'</div>'+
   '<div id="bt" class="dim" style="max-height:0;overflow:hidden;transition:max-height .9s ease;line-height:2;font-size:13px"></div>'+
   '<button class="go" id="s" style="display:none;margin-top:40px">投入訊號</button>'+
   '<button class="dim" id="sk" style="background:none;border:0;margin-top:8px">跳過</button></div>';
@@ -944,11 +946,11 @@ intro=function(){
  function fin(){if(stop)stop();bt.style.maxHeight="220px";bt.innerHTML=L.join("<br>");
   st.style.display="block";document.getElementById("sk").style.display="none"}
  function next(){if(done)return;done=true;
-  if(MACHINE_LOOP){v.src=MACHINE_LOOP;v.loop=true;v.play()}
+  if(_isImg){if(MACHINE_LOOP)v.src=MACHINE_LOOP}
+  else if(MACHINE_LOOP){v.src=MACHINE_LOOP;v.loop=true;v.play()}
   else{v.loop=true;v.play()}
   bt.style.maxHeight="220px";stop=tw(bt,L,fin)}
- v.onended=next;
- setTimeout(next,15000); /* 影片載入失敗時的保險 */
+ if(_isImg){setTimeout(next,4500)}else{v.onended=next;setTimeout(next,15000)} /* APNG 播 4.5 秒接 loop；影片載入失敗保險 */
  document.getElementById("sk").onclick=function(){next();fin()};
  st.onclick=function(){boot()};
 };

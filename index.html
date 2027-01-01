@@ -928,8 +928,8 @@ applyMachineImg();
    MACHINE_INTRO = 組合動畫，只播一次，播完才跳文字
    MACHINE_LOOP  = 組合完成後的循環動畫
    兩個都填才啟用兩段式；只填 MACHINE_IMG 則維持原本時序 */
-var MACHINE_INTRO="";
-var MACHINE_LOOP="";
+var MACHINE_INTRO="assets/machine-intro.png";
+var MACHINE_LOOP="assets/machine-loop.png";
 var _intro2=intro;
 intro=function(){
  if(!MACHINE_INTRO){_intro2();return}

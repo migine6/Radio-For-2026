@@ -934,7 +934,7 @@ var _intro2=intro;
 intro=function(){
  if(!MACHINE_INTRO){_intro2();return}
  var _isImg=/\.(png|apng|webp|gif)(\?|$)/i.test(MACHINE_INTRO);
- app.innerHTML='<div class="panel pop2"><h1>年末電台</h1><div class="mach" data-img="1">'+
+ app.innerHTML='<div class="panel pop2"><h1>年末電台</h1><div class="mach" data-img="1" data-g="1">'+
   (_isImg?'<img id="mint" src="'+MACHINE_INTRO+'" alt="" style="width:100%;max-width:260px;display:block;margin:0 auto">'
          :'<video id="mint" src="'+MACHINE_INTRO+'" autoplay muted playsinline style="width:100%;max-width:260px;display:block;margin:0 auto"></video>')+'</div>'+
   '<div id="bt" class="dim" style="max-height:0;overflow:hidden;transition:max-height .9s ease;line-height:2;font-size:13px"></div>'+

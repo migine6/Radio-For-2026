@@ -1050,7 +1050,7 @@ result=function(){
    /* 噪點：整張卡白點噪點層，1px 細顆粒 */
    var nc=off;nc.width=360;nc.height=640; /* 小噪點磚重複貼滿，減少手機運算 */
    var nx=nc.getContext("2d"),nd=nx.createImageData(360,640);
-   for(var gi=0;gi<nd.data.length;gi+=4){nd.data[gi]=nd.data[gi+1]=nd.data[gi+2]=255;nd.data[gi+3]=Math.random()<0.925?0:150+Math.random()*105}
+   for(var gi=0;gi<nd.data.length;gi+=4){nd.data[gi]=nd.data[gi+1]=nd.data[gi+2]=255;nd.data[gi+3]=Math.random()<0.965?0:150+Math.random()*105}
    nx.putImageData(nd,0,0);c.save();c.imageSmoothingEnabled=false;
    for(var gy=0;gy<1920;gy+=640)for(var gx=0;gx<1080;gx+=360)c.drawImage(nc,gx,gy);
    c.restore();

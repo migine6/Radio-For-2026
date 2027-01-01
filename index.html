@@ -1006,8 +1006,11 @@ result=function(){
   for(var lx=40;lx<320;lx++){var cnt=0;for(var ly=1280;ly<1690;ly+=4){if(d[(ly*1080+lx)*4+3]>200)cnt++}if(cnt>18){cardLeft=lx;break}}
   /* 模板背景透明：底色=選色；模板灰（原白色）套淺色、黑套深色/中色 */
   var anchor=0.5;
+  var tintCache={};
   for(var i=0;i<d.length;i+=4){
-   var lum=(d[i]*299+d[i+1]*587+d[i+2]*114)/1000/255,a=d[i+3]/255;
+   var a=d[i+3]/255,ck=(d[i]<<16)|(d[i+1]<<8)|d[i+2],cached=tintCache[ck];
+   if(cached){d[i]=cached[0];d[i+1]=cached[1];d[i+2]=cached[2];d[i+3]=cached[3]?255:Math.round(255*a);continue}
+   var lum=(d[i]*299+d[i+1]*587+d[i+2]*114)/1000/255;
    var c1,c2,t;
    if(lum>=0.985){c1=cLight;c2=cLight;t=0} /* 模板白 -> 淺色 */
    else if(lum>=0.96){c1=cMid;c2=cLight;t=(lum-0.96)/0.025} /* 灰白邊緣抗鋸齒 */
@@ -1023,6 +1026,7 @@ result=function(){
    }
    d[i]=Math.round(nr);d[i+1]=Math.round(ng);d[i+2]=Math.round(nb);
    d[i+3]=blueF?255:Math.round(255*a); /* 藍色強制不透明，確保對比色明度彩度與選色一致 */
+   tintCache[ck]=[d[i],d[i+1],d[i+2],blueF?1:0];
   }
   oc.putImageData(id,0,0);
   c.drawImage(off,0,0);
@@ -1042,10 +1046,12 @@ result=function(){
    c.fillText(song.song,cardLeft,1778);
    c.strokeStyle=c.fillStyle;c.lineWidth=3;c.beginPath();c.moveTo(cardLeft,1788);c.lineTo(cardLeft+c.measureText(song.song).width,1788);c.stroke();
    /* 噪點：整張卡白點噪點層，1px 細顆粒 */
-   var nc=off;nc.width=1080;nc.height=1920; /* 重用 off 畫布，減少 iPhone 記憶體負擔 */
-   var nx=nc.getContext("2d"),nd=nx.createImageData(1080,1920);
+   var nc=off;nc.width=360;nc.height=640; /* 小噪點磚重複貼滿，減少手機運算 */
+   var nx=nc.getContext("2d"),nd=nx.createImageData(360,640);
    for(var gi=0;gi<nd.data.length;gi+=4){nd.data[gi]=nd.data[gi+1]=nd.data[gi+2]=255;nd.data[gi+3]=Math.random()<0.88?0:150+Math.random()*105}
-   nx.putImageData(nd,0,0);c.save();c.globalAlpha=1;c.imageSmoothingEnabled=false;c.drawImage(nc,0,0,1080,1920);c.restore();
+   nx.putImageData(nd,0,0);c.save();c.imageSmoothingEnabled=false;
+   for(var gy=0;gy<1920;gy+=640)for(var gx=0;gx<1080;gx+=360)c.drawImage(nc,gx,gy);
+   c.restore();
   };
   if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('italic 700 '+CARD_NAME_SIZE+'px "Chiron Hei HK Variable"',(USER_NAME||'我')+' 的 2026 是'),document.fonts.load('italic 500 23px "Chiron Hei HK Variable"',song.song+'> RECOMMENDED TRACK')]).then(drawName,drawName)}else{drawName()}
   }catch(e){_result3()}

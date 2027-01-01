@@ -1041,8 +1041,8 @@ result=function(){
    /* 噪點：整張卡白點噪點層，1px 細顆粒 */
    var nc=document.createElement("canvas");nc.width=1080;nc.height=1920;
    var nx=nc.getContext("2d"),nd=nx.createImageData(1080,1920);
-   for(var gi=0;gi<nd.data.length;gi+=4){nd.data[gi]=nd.data[gi+1]=nd.data[gi+2]=255;nd.data[gi+3]=Math.random()<0.45?0:Math.random()*110}
-   nx.putImageData(nd,0,0);c.save();c.globalAlpha=0.55;c.imageSmoothingEnabled=false;c.drawImage(nc,0,0,1080,1920);c.restore();
+   for(var gi=0;gi<nd.data.length;gi+=4){nd.data[gi]=nd.data[gi+1]=nd.data[gi+2]=255;nd.data[gi+3]=Math.random()<0.88?0:150+Math.random()*105}
+   nx.putImageData(nd,0,0);c.save();c.globalAlpha=1;c.imageSmoothingEnabled=false;c.drawImage(nc,0,0,1080,1920);c.restore();
   };
   if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('italic 700 '+CARD_NAME_SIZE+'px "Chiron Hei HK Variable"',(USER_NAME||'我')+' 的 2026 是'),document.fonts.load('italic 500 23px "Chiron Hei HK Variable"',song.song+'> RECOMMENDED TRACK')]).then(drawName,drawName)}else{drawName()}
  };

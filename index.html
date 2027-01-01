@@ -851,7 +851,7 @@ bside=function(){
  app.innerHTML='<div class="panel"><p class="dim">SIDE B</p>'+
  '<p style="font-size:14px;line-height:1.9">卡帶的B面有2種形式，<br>可以留下資訊讓我寄送給你！</p>'+
  '<label>名字（可以讓我知道是誰的唷！）</label><input id="f1" autocomplete="name" value="'+(USER_NAME||"")+'">'+
- '<label>想要⋯</label><button class="opt center" data-w="賽博卡帶">賽博卡帶</button><button class="opt center" data-w="實體卡帶">實體卡帶</button>'+
+ '<label>想要⋯</label><button class="opt center" data-w="賽博卡帶">賽博卡帶</button><button class="opt center" data-w="實體卡帶">實體卡帶（實體信）</button>'+
  '<label>想小聲跟我說的話</label><textarea id="f3" rows="3"></textarea>'+
  '<button class="go" id="sd">送出</button><p class="dim" id="ms"></p>'+
  '<div class="navrow dim"><a id="back">← 回分享卡</a><a id="hm">回首頁 →</a></div></div>';
@@ -885,7 +885,7 @@ result=function(){_result2();var tb=document.getElementById("tob");if(tb)tb.text
 var _bside=bside;
 bside=function(){_bside();
  var p=app.querySelector(".panel p[style]");
- if(p){p.style.fontSize="12px";p.style.whiteSpace="nowrap";p.innerHTML="卡帶的B面有2種形式 aka 實體信，可以留下資訊讓我寄送給你！"}
+ if(p){p.style.fontSize="12px";p.style.whiteSpace="nowrap";p.innerHTML="卡帶的B面有2種形式，可以留下資訊讓我寄送給你！"}
  app.querySelectorAll("label").forEach(function(l){if(l.textContent.indexOf("名字")===0)l.textContent="名字（要讓我辨認的出來是誰唷！）"})};
 </script>
 <script>
@@ -896,7 +896,7 @@ tune2=function(){_tune2b();var h=app.querySelector("h2");
 var _bside2=bside;
 bside=function(){_bside2();var p=app.querySelector(".panel p[style]");
  if(p){p.style.whiteSpace="normal";p.style.fontSize="13px";
-  p.innerHTML="卡帶的B面有2種形式 aka 實體信，<br>可以留下資訊讓我寄送給你！"}};
+  p.innerHTML="卡帶的B面有2種形式，<br>可以留下資訊讓我寄送給你！"}};
 </script>
 <script>
 /* ===== 自行抽換圖片設定 =====

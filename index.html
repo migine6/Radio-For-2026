@@ -1038,9 +1038,9 @@ result=function(){
    while(ssize>16&&c.measureText(song.song).width>600){ssize--;c.font='italic 500 '+ssize+'px "Chiron Hei HK Variable","Chiron Hei HK WS","Noto Sans TC",sans-serif'}
    c.fillText(song.song,cardLeft,1778);
    c.strokeStyle=c.fillStyle;c.lineWidth=3;c.beginPath();c.moveTo(cardLeft,1788);c.lineTo(cardLeft+c.measureText(song.song).width,1788);c.stroke();
-   /* 細噪點：1px 小比例，整張卡輕輕套一層印刷顆粒 */
+   /* 噪點：2px 小比例，整張卡套一層看得見的印刷顆粒 */
    var seed=20261231;function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648}
-   for(var gi=0;gi<16000;gi++){c.fillStyle=gi%3?"rgba(11,21,48,0.05)":"rgba(255,255,255,0.07)";c.fillRect(rnd()*1080,rnd()*1920,1,1)}
+   for(var gi=0;gi<42000;gi++){c.fillStyle=gi%3?"rgba(11,21,48,0.13)":"rgba(255,255,255,0.16)";c.fillRect(rnd()*1080,rnd()*1920,2,2)}
   };
   if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('italic 700 '+CARD_NAME_SIZE+'px "Chiron Hei HK Variable"',(USER_NAME||'我')+' 的 2026 是'),document.fonts.load('italic 500 23px "Chiron Hei HK Variable"',song.song+'> RECOMMENDED TRACK')]).then(drawName,drawName)}else{drawName()}
  };

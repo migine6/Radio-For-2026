@@ -951,7 +951,7 @@ intro=function(){
   else if(MACHINE_LOOP){v.src=MACHINE_LOOP;v.loop=true;v.play()}
   else{v.loop=true;v.play()}
   bt.style.maxHeight="220px";stop=tw(bt,L,fin)}
- if(_isImg){setTimeout(next,4500)}else{v.onended=next;setTimeout(next,15000)} /* APNG 播 4.5 秒接 loop；影片載入失敗保險 */
+ if(_isImg){setTimeout(next,1100)}else{v.onended=next;setTimeout(next,15000)} /* intro 11格/10fps=1.1秒接 loop；影片載入失敗保險 */
  document.getElementById("sk").onclick=function(){next();fin()};
  st.onclick=function(){boot()};
 };

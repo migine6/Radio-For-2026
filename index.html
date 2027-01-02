@@ -934,12 +934,13 @@ var _intro2=intro;
 intro=function(){
  if(!MACHINE_INTRO){_intro2();return}
  var _isImg=/\.(png|apng|webp|gif)(\?|$)/i.test(MACHINE_INTRO);
- app.innerHTML='<div class="panel pop2"><h1>年末電台</h1><div class="mach" data-img="1" data-g="1" style="width:min(100%,440px)">'+
+ app.innerHTML='<div class="panel pop2"><h1>年末電台</h1><div class="mach" data-img="1" data-g="1" style="width:min(100%,440px);filter:none">'+
   (_isImg?'<img id="mint" src="'+MACHINE_INTRO+'" alt="" style="width:100%;max-width:440px;display:block;margin:0 auto;image-rendering:pixelated">'
          :'<video id="mint" src="'+MACHINE_INTRO+'" autoplay muted playsinline style="width:100%;max-width:260px;display:block;margin:0 auto"></video>')+'</div>'+
   '<div id="bt" class="dim" style="max-height:0;overflow:hidden;transition:max-height .9s ease;line-height:2;font-size:13px"></div>'+
   '<button class="go" id="s" style="display:none;margin-top:40px">投入訊號</button>'+
   '<button class="dim" id="sk" style="background:none;border:0;margin-top:8px">跳過</button></div>';
+ if(_isImg&&MACHINE_LOOP){var _pre=new Image();_pre.src=MACHINE_LOOP}
  var v=document.getElementById("mint"),bt=document.getElementById("bt"),
      st=document.getElementById("s"),done=false,stop;
  var L=["> POWER ON","> 檢查迴路…… OK","> 搜尋訊號……","> 找到一台還醒著的機器","機器正在替你錄製一卷年末卡帶。"];

@@ -932,6 +932,7 @@ var MACHINE_INTRO="assets/machine-intro.png?v=20270102b";
 var MACHINE_LOOP="assets/machine-loop.png?v=20270102";
 var _intro2=intro;
 intro=function(){
+ document.body.classList.add('machplay');
  if(!MACHINE_INTRO){_intro2();return}
  var _isImg=/\.(png|apng|webp|gif)(\?|$)/i.test(MACHINE_INTRO);
  app.innerHTML='<div class="panel pop2"><h1>年末電台</h1><div class="mach" data-img="1" data-g="1" style="width:min(100%,440px);filter:none">'+
@@ -951,9 +952,9 @@ intro=function(){
   else if(MACHINE_LOOP){v.src=MACHINE_LOOP;v.loop=true;v.play()}
   else{v.loop=true;v.play()}
   bt.style.maxHeight="220px";stop=tw(bt,L,fin)}
- if(_isImg){setTimeout(next,1375)}else{v.onended=next;setTimeout(next,15000)} /* intro 11格/8fps=1.375秒接 loop；影片載入失敗保險 */
+ if(_isImg){var _go=function(){setTimeout(next,1375)};if(v.complete&&v.naturalWidth)_go();else{v.onload=_go;setTimeout(next,8000)}}else{v.onended=next;setTimeout(next,15000)} /* intro 載入完成才計時 11格/8fps=1.375秒接 loop */
  document.getElementById("sk").onclick=function(){next();fin()};
- st.onclick=function(){boot()};
+ st.onclick=function(){document.body.classList.remove('machplay');boot()};
 };
 intro(); /* 重新呼叫，套用兩段式開頭（原本在 override 前就先跑了舊版） */
 </script>
@@ -1069,4 +1070,5 @@ result=function(){
  document.getElementById("tob").onclick=bside;
 };
 </script>
+<style>body.machplay .b1,body.machplay .b2,body.machplay .b3,body.machplay .b4,body.machplay .b5,body.machplay .b6{animation-play-state:paused!important}</style>
 </body></html>

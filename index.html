@@ -951,7 +951,7 @@ intro=function(){
   else if(MACHINE_LOOP){v.src=MACHINE_LOOP;v.loop=true;v.play()}
   else{v.loop=true;v.play()}
   bt.style.maxHeight="220px";stop=tw(bt,L,fin)}
- if(_isImg){setTimeout(next,1100)}else{v.onended=next;setTimeout(next,15000)} /* intro 11格/10fps=1.1秒接 loop；影片載入失敗保險 */
+ if(_isImg){setTimeout(next,1375)}else{v.onended=next;setTimeout(next,15000)} /* intro 11格/8fps=1.375秒接 loop；影片載入失敗保險 */
  document.getElementById("sk").onclick=function(){next();fin()};
  st.onclick=function(){boot()};
 };
@@ -966,7 +966,7 @@ intro(); /* 重新呼叫，套用兩段式開頭（原本在 override 前就先�
    名字位置可調下面三個數字（座標以 1080x1920 為準）。 */
 var USE_CARD_TEMPLATE=true;
 /* 預先載入六張模板：測驗進行時背景下載，結果頁不用等 */
-setTimeout(function(){["best-hits","unplugged","live","concept","remix","soundtrack"].forEach(function(n){var pi=new Image();pi.src="assets/card-"+n+".png"})},2500);
+setTimeout(function(){["best-hits","unplugged","live","concept","remix","soundtrack"].forEach(function(n){var pi=new Image();pi.src="assets/card-"+n+".png"})},12000);
 var CARD_NAME_X=130,CARD_NAME_Y=1364,CARD_NAME_SIZE=44; /* X 會自動對齊模板下方色塊左緣 */
 var _result3=result;
 result=function(){
